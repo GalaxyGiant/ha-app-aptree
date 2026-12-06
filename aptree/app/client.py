@@ -65,7 +65,7 @@ def parse_bill_html(html: str, yyyymm: str) -> dict[str, Any] | None:
             u_name, u_val_str, u_unit = match.groups()
             u_info = UTILITIES[u_name]
             try:
-                u_val = float(u_val_str)
+                u_val = float(u_val_str) if u_val_str else 0.0
             except ValueError:
                 u_val = 0.0
             utilities[u_info["slug"]] = {

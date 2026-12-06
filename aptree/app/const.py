@@ -9,7 +9,7 @@ from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 from slugify import slugify
 
 ADDON_NAME = "Aptree 관리비"
-ADDON_VERSION = "1.0.1"
+ADDON_VERSION = "1.0.2"
 
 DEFAULT_COMPLEX_ID = "5423"
 DEFAULT_SYNC_INTERVAL_MINUTES = 360
@@ -57,7 +57,7 @@ UTILITIES: dict[str, dict[str, str]] = {
     },
 }
 
-UTILITY_PATTERN = re.compile(r"^(전기|난방|온수|수도)\s*([\d\.]+)\s*(\S+)$")
+UTILITY_PATTERN = re.compile(r"^(전기|난방|온수|수도)\s*([\d\.]*)\s*(\S+)$")
 
 # 기존 custom_components/aptree(Home Assistant slugify)와 100% 동일한 슬러그 매핑
 KNOWN_KO_SLUGS: dict[str, str] = {

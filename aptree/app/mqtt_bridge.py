@@ -214,7 +214,7 @@ class MqttBridge:
                     "device": device,
                 },
             )
-            self._publish(fee_topic, u_data["fee"] if u_data else None)
+            self._publish(fee_topic, u_data["fee"] if u_data else (0 if latest_bill else None))
 
             # 사용량 센서
             val_topic = f"{self._prefix}/utility/{slug}/value"
@@ -234,11 +234,23 @@ class MqttBridge:
                     "device": device,
                 },
             )
-            self._publish(val_topic, u_data["value"] if u_data else None)
+            self._publish(val_topic, u_data["value"] if u_data else (0.0 if latest_bill else None))
 
-        # 4. 일반 관리비 항목 (KNOWN_KO_SLUGS + 캐시에 등장한 모든 항목)
+        # 4. 일반 관리비 항목 (KNOWN_KO_SLUGS + 캐시에 등장한 모든 항목, 단 공과금 오파싱 찌꺼기 제외)
         all_items: dict[str, str] = {slug: ko for ko, slug in KNOWN_KO_SLUGS.items()}
-        all_items.update(storage.get_all_known_item_slugs())
+        for slug, name_ko in storage.get_all_known_item_slugs().items():
+            if slug in ("nanbangm", "jeongik", "onsum", "sudot"):
+                continue
+            all_items[slug] = name_ko
+
+        # 이전 버전에서 생성되었을 수 있는 공과금 오파싱 센서 자동 정리
+        for junk_slug in ("nanbangm",):
+            self._client.publish(
+                f"homeassistant/sensor/{self._prefix}/{junk_slug}_fee/config",
+                "",
+                qos=1,
+                retain=True,
+            )
 
         latest_items = latest_bill.get("items", {}) if latest_bill else {}
         prev_bill = storage.get_bill(storage.previous_month) if storage.previous_month else None
