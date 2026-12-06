@@ -1,0 +1,34 @@
+configuration:
+  username:
+    name: "Aptree Username"
+    description: "Login ID for aptree.co.kr"
+  password:
+    name: "Aptree Password"
+    description: "Login password for aptree.co.kr"
+  complex_id:
+    name: "Complex ID"
+    description: "Numeric complex ID in the Aptree URL (default: 5423)"
+  sync_interval_minutes:
+    name: "Auto-check interval (minutes)"
+    description: "Interval in minutes to check for newly issued bills (e.g., 360=6h, 720=12h, 0=manual only)"
+  request_delay_seconds:
+    name: "Request delay (seconds)"
+    description: "Minimum delay in seconds (+ 0-1.5s jitter) between bill requests to avoid server load"
+  mqtt_host:
+    name: "MQTT Broker Host (leave blank for auto-discovery)"
+    description: "Automatically discovers the Supervisor Mosquitto add-on when blank."
+  mqtt_port:
+    name: "MQTT Port"
+    description: "MQTT broker port (default: 1883)"
+  mqtt_username:
+    name: "MQTT Username (optional)"
+    description: "Leave blank when using Supervisor auto-discovery."
+  mqtt_password:
+    name: "MQTT Password (optional)"
+    description: "Leave blank when using Supervisor auto-discovery."
+  mqtt_topic_prefix:
+    name: "MQTT Topic Prefix"
+    description: "Default: aptree"
+  log_level:
+    name: "Log Level"
+    description: "Add-on logging verbosity"
