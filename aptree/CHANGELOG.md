@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1
+
+- 모든 숫자형 관리비·공과금 MQTT 센서에 `state_class: measurement` 추가 (기존 통합구성요소에서 전환 시 발생하는 48개 `state_class_removed` 해결 항목 자동 해소 및 장기 통계 유지)
+
 ## 1.0.0
 
 - 최초 릴리즈

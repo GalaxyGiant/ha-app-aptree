@@ -9,7 +9,7 @@ from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 from slugify import slugify
 
 ADDON_NAME = "Aptree 관리비"
-ADDON_VERSION = "1.0.0"
+ADDON_VERSION = "1.0.1"
 
 DEFAULT_COMPLEX_ID = "5423"
 DEFAULT_SYNC_INTERVAL_MINUTES = 360

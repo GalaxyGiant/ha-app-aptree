@@ -1,5 +1,5 @@
 name: "Aptree 관리비"
-version: "1.0.0"
+version: "1.0.1"
 slug: "aptree"
 description: "아파트리(Aptree) 관리비 영구 아카이브, 신규 고지서 감지 및 MQTT 연동 애드온"
 arch:
